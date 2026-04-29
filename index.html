@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Ton niveau de succès</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+    text-align: center;
+}
+
+.box {
+    background: white;
+    color: black;
+    padding: 25px;
+    border-radius: 15px;
+    width: 340px;
+    margin: 60px auto;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+button {
+    padding: 12px;
+    margin: 10px;
+    border-radius: 10px;
+    border: none;
+    background: #2c5364;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    width: 90%;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+#step2, #result, #cta {
+    display: none;
+}
+
+#cta {
+    margin-top: 20px;
+    background: #ff9800;
+    color: black;
+    padding: 15px;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+    display: inline-block;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>📊 Quel est ton niveau de succès à 25 ans ?</h2>
+
+    <div id="step1">
+        <p>Tu te reconnais le plus dans :</p>
+        <button onclick="next()">J’ai des ambitions mais peu d’action</button>
+        <button onclick="next()">Je travaille sur mes objectifs</button>
+    </div>
+
+    <div id="step2">
+        <p>Ton objectif principal :</p>
+        <button onclick="showResult()">Gagner plus d’argent</button>
+        <button onclick="showResult()">Être libre</button>
+    </div>
+
+    <div id="result"></div>
+
+    <a id="cta" href="TON_LIEN_AFFILIE" target="_blank">
+        🔥 Voir comment améliorer ton avenir
+    </a>
+</div>
+
+<script>
+function next() {
+    document.getElementById("step1").style.display = "none";
+    document.getElementById("step2").style.display = "block";
+}
+
+function showResult() {
+    document.getElementById("step2").style.display = "none";
+
+    document.getElementById("result").style.display = "block";
+    document.getElementById("result").innerHTML =
+    "⚠️ Analyse terminée : ton potentiel est sous-exploité pour le moment 😳";
+
+    document.getElementById("cta").style.display = "inline-block";
+}
+</script>
+
+</body>
+</html>
